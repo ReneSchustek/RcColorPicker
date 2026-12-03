@@ -1,5 +1,15 @@
 # Changelog (DE)
 
+## [2.6.5] - 2026-12-03 — Einstellungsmaske auf Deutsch
+
+> **Deployment:** `plugin:update RcColorPicker`, `cache:clear`.
+
+### Behoben
+
+- **Die Einstellungsmaske erschien in der deutschen Verwaltung auf Englisch.** In `config.xml` gilt ein Eintrag ohne
+  `lang` als Englisch; die deutschen Texte standen ohne `lang` und wurden vom `en-GB`-Eintrag überschrieben. Englisch
+  steht jetzt ohne `lang`, Deutsch unter `lang="de-DE"`.
+
 ## [2.6.4] - 2026-10-13 — Farbfeld im Eingabefeld, Ecken wie das Theme
 
 ### Geändert

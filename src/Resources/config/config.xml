@@ -3,17 +3,17 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
 
     <card>
-        <title>Standard-Farben</title>
-        <title lang="en-GB">Standard Colors</title>
+        <title>Standard Colors</title>
+        <title lang="de-DE">Standard-Farben</title>
 
         <input-field type="textarea">
             <name>standardColors</name>
-            <label>Standard-Farben (eine pro Zeile)</label>
-            <label lang="en-GB">Standard colors (one per line)</label>
-            <placeholder>RAL 9010;Reinweiß;#FFFFFF</placeholder>
-            <placeholder lang="en-GB">RAL 9010;Pure White;#FFFFFF</placeholder>
-            <helpText>Format: RAL-Code;Farbname;Hex-Code (z. B. RAL 9010;Reinweiß;#FFFFFF). Maximal 80 Einträge — darüber liegende Zeilen werden ignoriert. Für umfangreiche Farb-Auswahlen die „Eigene RAL-Eingabe" nutzen.</helpText>
-            <helpText lang="en-GB">Format: RAL code;Color name;Hex code (e.g. RAL 9010;Pure White;#FFFFFF). Maximum 80 entries — additional rows are ignored. For extensive color sets use the "Custom RAL input".</helpText>
+            <label>Standard colors (one per line)</label>
+            <label lang="de-DE">Standard-Farben (eine pro Zeile)</label>
+            <placeholder>RAL 9010;Pure White;#FFFFFF</placeholder>
+            <placeholder lang="de-DE">RAL 9010;Reinweiß;#FFFFFF</placeholder>
+            <helpText>Format: RAL code;Color name;Hex code (e.g. RAL 9010;Pure White;#FFFFFF). Maximum 80 entries — additional rows are ignored. For extensive color sets use the "Custom RAL input".</helpText>
+            <helpText lang="de-DE">Format: RAL-Code;Farbname;Hex-Code (z. B. RAL 9010;Reinweiß;#FFFFFF). Maximal 80 Einträge — darüber liegende Zeilen werden ignoriert. Für umfangreiche Farb-Auswahlen die „Eigene RAL-Eingabe" nutzen.</helpText>
             <defaultValue>RAL 9010;Reinweiß;#FFFFFF
 RAL 9005;Tiefschwarz;#0A0A0D
 RAL 7016;Anthrazitgrau;#293133
@@ -26,33 +26,33 @@ RAL 1021;Rapsgelb;#F3DA0B</defaultValue>
     </card>
 
     <card>
-        <title>Anzeige-Einstellungen</title>
-        <title lang="en-GB">Display Settings</title>
+        <title>Display Settings</title>
+        <title lang="de-DE">Anzeige-Einstellungen</title>
 
         <input-field type="bool">
             <name>allowCustomRal</name>
-            <label>Eigene RAL-Eingabe erlauben</label>
-            <label lang="en-GB">Allow custom RAL input</label>
-            <helpText>Wenn aktiv, kann der Kunde neben den Standard-Farben auch einen eigenen RAL-Code eingeben.</helpText>
-            <helpText lang="en-GB">When active, customers can enter a custom RAL code in addition to standard colors.</helpText>
+            <label>Allow custom RAL input</label>
+            <label lang="de-DE">Eigene RAL-Eingabe erlauben</label>
+            <helpText>When active, customers can enter a custom RAL code in addition to standard colors.</helpText>
+            <helpText lang="de-DE">Wenn aktiv, kann der Kunde neben den Standard-Farben auch einen eigenen RAL-Code eingeben.</helpText>
             <defaultValue>true</defaultValue>
         </input-field>
 
         <input-field type="bool">
             <name>colorRequired</name>
-            <label>Farbauswahl ist Pflicht</label>
-            <label lang="en-GB">Color selection is required</label>
-            <helpText>Wenn aktiv, muss der Kunde eine Farbe auswählen, bevor er das Produkt in den Warenkorb legen kann.</helpText>
-            <helpText lang="en-GB">When active, the customer must select a color before adding the product to the cart.</helpText>
+            <label>Color selection is required</label>
+            <label lang="de-DE">Farbauswahl ist Pflicht</label>
+            <helpText>When active, the customer must select a color before adding the product to the cart.</helpText>
+            <helpText lang="de-DE">Wenn aktiv, muss der Kunde eine Farbe auswählen, bevor er das Produkt in den Warenkorb legen kann.</helpText>
             <defaultValue>true</defaultValue>
         </input-field>
 
         <input-field type="bool">
             <name>customRalLabelVisible</name>
-            <label>Label für Custom-RAL sichtbar anzeigen</label>
-            <label lang="en-GB">Show label for custom RAL input</label>
-            <helpText>BFSG-Empfehlung: blendet das Label „Eigener RAL-Code" permanent ein statt nur für Screenreader. Aktivieren, wenn das Theme-Layout den zusätzlichen Text-Platz erlaubt.</helpText>
-            <helpText lang="en-GB">BFSG recommendation: shows the "Custom RAL code" label permanently instead of for screen readers only. Enable if the theme layout allows the additional text space.</helpText>
+            <label>Show label for custom RAL input</label>
+            <label lang="de-DE">Label für Custom-RAL sichtbar anzeigen</label>
+            <helpText>BFSG recommendation: shows the "Custom RAL code" label permanently instead of for screen readers only. Enable if the theme layout allows the additional text space.</helpText>
+            <helpText lang="de-DE">BFSG-Empfehlung: blendet das Label „Eigener RAL-Code" permanent ein statt nur für Screenreader. Aktivieren, wenn das Theme-Layout den zusätzlichen Text-Platz erlaubt.</helpText>
             <defaultValue>false</defaultValue>
         </input-field>
     </card>
