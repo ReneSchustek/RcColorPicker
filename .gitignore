@@ -25,3 +25,5 @@ node_modules/
 
 # composer.lock — Library-Plugins liefern keinen Lock mit
 composer.lock
+
+!docs/

@@ -1,16 +1,27 @@
 # RcColorPicker – Farbauswahl für Shopware 6
 
-Ermöglicht Kunden die Auswahl von Standard-Farben oder die Eingabe eigener RAL-Farbcodes auf der Produktseite.
+Shopware-6-Erweiterung für Artikel, die in Wunschfarbe gefertigt oder lackiert werden: Der Kunde wählt auf der
+Produktseite eine Standardfarbe oder gibt einen eigenen RAL-Code ein und sieht die Farbe sofort. Die Wahl
+reist mit dem Artikel durch Warenkorb, Kasse und Bestellbestätigung bis in die Bestellung.
 
-## Features
+![Produktseite mit Farbauswahl: acht Standardfarben, RAL 5010 Enzianblau gewählt](docs/images/product-page.png)
 
-- **Standard-Farben:** Klickbare Farbswatches mit Vorschau, konfigurierbar im Backend
-- **Eigener RAL-Code:** Optionales Freitext-Feld für individuelle RAL-Eingabe; Live-Preview gibt den Farbnamen lokalisiert (DE/EN) aus
-- **Pro Variante:** Aktivierung über Custom Field `ruhrcoder_color_picker_enabled`
-- **Warenkorb:** Gewählte Farbe mit Farbquadrat in Cart, Checkout und Bestellbestätigung
-- **Bestell-Mail:** Farbdaten werden in Order-CustomFields übertragen
-- **Positions-Trennung:** Unterschiedliche Farben erzeugen separate Warenkorb-Positionen
-- **Plugin-Kompatibilität:** Funktioniert standalone und mit RcDynamicPrice, RcCustomFields, RcCartSplitter
+## Funktionen
+
+| Bereich | Umfang |
+|---|---|
+| Standardfarben | Klickbare Farbfelder, in der Verwaltung als Liste `RAL-Code;Name;Hex` gepflegt |
+| Eigener RAL-Code | Freitextfeld mit Vorschau und Farbnamen auf Deutsch oder Englisch, 214 Farben aus RAL Classic |
+| Pflichtangabe | Abschaltbar; eingeschaltet ohne Farbe kein Kauf: Meldung am Formular, zusätzlich ein Prüfer im Warenkorb auf dem Server |
+| Freischaltung | Je Artikel oder Variante über das Zusatzfeld `ruhrcoder_color_picker_enabled` |
+| Warenkorb und Kasse | Gewählte Farbe mit Farbquadrat an der Position |
+| Bestellung | Farbe in den Zusatzfeldern der Bestellposition und in der Bestellbestätigung per Mail |
+| Positionen | Derselbe Artikel in zwei Farben ergibt zwei getrennte Positionen |
+| Zusammenspiel | Läuft allein und mit RcDynamicPrice, RcCustomFields und RcCartSplitter |
+
+<img src="docs/images/custom-ral-color.png" alt="Eigene RAL-Farbe 3020 mit Farbvorschau und Name Verkehrsrot" width="420">
+
+<img src="docs/images/cart-line-item.png" alt="Warenkorbposition mit Farbe RAL 3020 Verkehrsrot und Farbquadrat" width="620">
 
 ## Voraussetzungen
 
@@ -47,7 +58,7 @@ php bin/console cache:clear
 
 ## Konfiguration
 
-### Backend (Einstellungen > System > Plugins > RcColorPicker)
+### Verwaltung (Erweiterungen → Meine Erweiterungen → RcColorPicker → Konfigurieren)
 
 | Einstellung | Beschreibung | Standard |
 |-------------|-------------|----------|
@@ -61,7 +72,7 @@ Am Produkt oder an der Variante das Feld **"Farbauswahl aktivieren"** (`ruhrcode
 
 ## Plugin-Interaktion
 
-RcColorPicker nutzt das generische Suffix-Protokoll (`form.dataset.rcColorSuffix`). Andere Ruhrcoder-Plugins beziehen diesen Suffix automatisch in ihre LineItem-ID-Berechnung ein.
+RcColorPicker nutzt das generische Suffix-Protokoll (`form.dataset.rcColorSuffix`). Andere Ruhrcoder-Plugins beziehen dieses Suffix automatisch in ihre LineItem-ID-Berechnung ein.
 
 | Kombination | Verhalten |
 |-------------|-----------|
@@ -108,7 +119,7 @@ Wurde das Mail-Template im Admin **inhaltlich angepasst**, lässt die Migration 
 
 ## Observability
 
-Der `OrderColorSubscriber` fängt Fehler beim DAL-Schreiben in einen strukturierten Error-Log (`context: ruhrcoder_color_picker.order_color_subscriber`) mit Order-ID, betroffener LineItem-Anzahl und Exception-Klasse. Danach wird eine `RcColorPickerException` geworfen, damit Shopware den Bestellprozess nicht still mit inkonsistenten Custom-Fields fortsetzt. Logs finden sich im konfigurierten PSR-3-Handler (default: `var/log/*.log`).
+Der `OrderColorSubscriber` schreibt Fehler beim DAL-Schreiben in ein strukturiertes Fehlerprotokoll (`context: ruhrcoder_color_picker.order_color_subscriber`) mit Order-ID, betroffener LineItem-Anzahl und Exception-Klasse. Danach wird eine `RcColorPickerException` geworfen, damit Shopware den Bestellprozess nicht still mit inkonsistenten Custom-Fields fortsetzt. Logs finden sich im konfigurierten PSR-3-Handler (default: `var/log/*.log`).
 
 ## Tests
 
@@ -119,11 +130,11 @@ Zwei Suites, getrennt ausführbar:
 | Unit | `composer test:unit` | keine, läuft ohne Datenbank |
 | Integration | `composer test:integration` | MySQL/MariaDB + `DATABASE_URL`-Env |
 
-Die Integration-Suite nutzt Shopwares `IntegrationTestBehaviour` mit Test-Kernel und DB-Rollback je Test. Der TestBootstrapper benötigt eine komplette Shopware-Installation (`addCallingPlugin()` löst nur dort auf) — Integration-Tests laufen daher auf einer Shopware-Test-Instanz, nicht im Plugin-Solo-Repo. In GitHub Actions läuft nur der `quality`-Job (Audit, CS-Fixer, PHPStan, Unit-Tests).
+Die Integration-Suite nutzt Shopwares `IntegrationTestBehaviour` mit Test-Kernel und DB-Rollback je Test. Der TestBootstrapper benötigt eine komplette Shopware-Installation (`addCallingPlugin()` löst nur dort auf) — Integration-Tests laufen daher auf einer Shopware-Test-Instanz, nicht im Plugin-Solo-Repo.
 
 ## Entwickler-Hinweise
 
-- **CS-Fixer lokal:** PHP CS Fixer benötigt `ext-intl`. Auf Windows-PHP-Builds ohne intl-Extension lokal nicht ausführbar. Dann auf einem Linux-Host mit intl oder im CI laufen lassen.
+- **CS-Fixer lokal:** PHP CS Fixer benötigt `ext-intl`. Auf Windows-PHP-Builds ohne intl-Extension lokal nicht ausführbar. Dann auf einem Linux-Host mit intl laufen lassen.
 - **PHP-Versions-Range:** Plugin testet gegen 8.2 / 8.3 / 8.4 (Shopware-6.7-/-6.8-Matrix). PHP 8.5 funktioniert für Runtime, CS-Fixer ist dort noch nicht offiziell freigegeben.
 
 ## Deployment
@@ -151,6 +162,14 @@ Die Migration `Migration1777248000RenameCustomFields` läuft beim Plugin-Update 
 bin/console plugin:update RcColorPicker
 bin/console cache:clear
 ```
+
+## Grenzen
+
+- Die Vorschau kennt RAL Classic. Andere Farbsysteme wie RAL Design oder NCS nimmt das Eingabefeld nicht an;
+  ein unbekannter Code wird nicht als Farbe übernommen.
+- Die Farbe auf dem Bildschirm ist ein gerundeter sRGB-Wert. Für die genaue Farbe zählt die RAL-Karte.
+- Die Farbe ändert den Preis nicht.
+- Wer die Bestellbestätigung in der Verwaltung umgeschrieben hat, setzt den Baustein oben von Hand ein.
 
 ## Lizenz
 
